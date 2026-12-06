@@ -133,11 +133,25 @@ npm run dev:frontend
    - **Direct connection string** (without `-pooler`) → `DATABASE_URL_UNPOOLED`
    *(Or run `npx neonctl auth` followed by `npx neonctl connection-string --project-id <project-id> --pooled` locally.)*
 
-### B. Backend on Render
-1. Push `saffron-and-stone` to GitHub.
-2. In Render, choose **New → Blueprint** and select `saffron-and-stone/render.yaml` (or create a Web Service with Root Directory `backend`, Build Command `npm install`, Start Command `npm start`, Health Check `/api/health`).
-3. Add all secret environment variables (`DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `CORS_ORIGIN`, `ADMIN_SEED_*`) in Render's dashboard (keep `APP_MODE=demo`, `ENABLE_LIVE_OPENAI=false`, `ENABLE_LIVE_WHATSAPP=false` for Free Demo Mode).
-4. Note your live Render URL, e.g., `https://saffron-and-stone-api.onrender.com`.
+### B. Backend on Vercel (Free Hobby Plan — No Credit Card Required)
+1. Sign in at [vercel.com/new](https://vercel.com/new) with GitHub and import **`divya1829/saffron-and-stone`**.
+2. Set **Root Directory** to `backend` (Framework Preset: **Other**).
+3. Add Environment Variables:
+   - `NODE_ENV` = `production`
+   - `APP_MODE` = `demo`
+   - `ENABLE_LIVE_OPENAI` = `false`
+   - `ENABLE_LIVE_WHATSAPP` = `false`
+   - `RESTAURANT_TIMEZONE` = `Asia/Kolkata`
+   - `DATABASE_URL` = *(Neon pooled URL)*
+   - `DATABASE_URL_UNPOOLED` = *(Neon direct URL)*
+   - `JWT_SECRET` = *(strong random 48+ char string)*
+   - `ADMIN_SEED_NAME` = `Restaurant Owner`
+   - `ADMIN_SEED_EMAIL` = `owner@saffronandstone.demo`
+   - `ADMIN_SEED_PASSWORD` = `<your chosen password>`
+   - `CORS_ORIGIN` = `http://localhost:5173` *(update after deploying the frontend)*
+4. Deploy and copy your live backend URL (e.g., `https://saffron-and-stone-api.vercel.app`).
+
+*(Alternative: [render.yaml](render.yaml) is also included if you prefer deploying the backend on Render.)*
 
 ### C. Frontend on Vercel
 1. In Vercel, import the repository and set **Root Directory** to `frontend` (Framework: Vite).
