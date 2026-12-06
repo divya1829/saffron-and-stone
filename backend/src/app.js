@@ -12,7 +12,7 @@ import chatRoutes from './routes/chatRoutes.js';
 import whatsappRoutes from './routes/whatsappRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
 
-export function createApp() {
+export function createApp({ beforeRoutes } = {}) {
   const app = express();
 
   app.set('trust proxy', 1);
@@ -49,6 +49,10 @@ export function createApp() {
   if (env.nodeEnv !== 'test') {
     app.use(morgan('short'));
     app.use('/api', generalLimiter);
+  }
+
+  if (typeof beforeRoutes === 'function') {
+    app.use(beforeRoutes);
   }
 
   app.get('/', (_req, res) => {

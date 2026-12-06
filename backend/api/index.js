@@ -3,7 +3,6 @@ import { connectDatabase, initSchema } from '../src/config/db.js';
 import { seedInitialData } from '../src/services/seedService.js';
 import { createApp } from '../src/app.js';
 
-const app = createApp();
 let initPromise = null;
 
 async function ensureInitialized() {
@@ -20,15 +19,20 @@ async function ensureInitialized() {
   return initPromise;
 }
 
-export default async function handler(req, res) {
-  try {
-    await ensureInitialized();
-    return app(req, res);
-  } catch (err) {
-    console.error('[Serverless Init Error]', err.message);
-    return res.status(500).json({
-      error: 'Database initialization failed.',
-      code: 'SERVERLESS_INIT_ERROR'
-    });
+const app = createApp({
+  beforeRoutes: async (_req, res, next) => {
+    try {
+      await ensureInitialized();
+      return next();
+    } catch (err) {
+      console.error('[Serverless Init Error]', err.message);
+      return res.status(500).json({
+        error:
+          'Database initialization failed. Verify DATABASE_URL is configured in Vercel Environment Variables.',
+        code: 'SERVERLESS_INIT_ERROR'
+      });
+    }
   }
-}
+});
+
+export default app;

@@ -29,7 +29,7 @@ export async function connectDatabase(connectionString) {
   pool = new Pool({
     connectionString,
     ssl: buildSslOption(connectionString),
-    max: 10,
+    max: 5,
     idleTimeoutMillis: 30000,
     connectionTimeoutMillis: 10000
   });
